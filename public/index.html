@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PicTool · 批量框选裁剪</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">▣</span> PicTool <small>批量框选裁剪 · 保留原始质量</small></div>
+    <div class="top-actions">
+      <button id="btn-upload" class="primary">＋ 批量上传图片</button>
+      <input id="file-input" type="file" accept="image/*" multiple hidden>
+      <button id="btn-clear" class="ghost">清空列表</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="panel-title">图片列表 <span id="img-count" class="badge">0</span></div>
+      <div id="file-list" class="file-list">
+        <div class="empty-hint">拖放图片到此处，或点击右上角「批量上传图片」<br>支持 JPG / PNG / WebP / TIFF / GIF / HEIF</div>
+      </div>
+      <div class="side-footer">
+        <button id="btn-select-all" class="ghost small">全选/取消</button>
+        <button id="btn-remove" class="ghost small danger">删除选中</button>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <div class="toolbar">
+        <div class="group">
+          <label>框选模式
+            <select id="mode">
+              <option value="ratio">按比例（适配不同尺寸）</option>
+              <option value="pixel">按像素（尺寸一致时）</option>
+            </select>
+          </label>
+          <label>质量策略
+            <select id="quality-mode">
+              <option value="hq">高质量重编码（通用）</option>
+              <option value="lossless">优先 JPEG 无损 DCT（仅标准 JPEG）</option>
+            </select>
+          </label>
+        </div>
+        <div class="group coords">
+          <span class="coord-label">框选区域</span>
+          <label>X <input id="sel-x" type="number" step="0.1" value="10"></label>
+          <label>Y <input id="sel-y" type="number" step="0.1" value="10"></label>
+          <label>宽 <input id="sel-w" type="number" step="0.1" value="80"></label>
+          <label>高 <input id="sel-h" type="number" step="0.1" value="80"></label>
+          <span id="unit-hint" class="unit">%</span>
+          <button id="btn-reset-sel" class="ghost small">全图</button>
+        </div>
+      </div>
+
+      <div class="preview-area" id="drop-zone">
+        <div id="canvas-wrap" class="canvas-wrap hidden">
+          <canvas id="preview-canvas"></canvas>
+          <div id="selection-box" class="selection-box hidden"></div>
+        </div>
+        <div id="preview-empty" class="preview-empty">选择左侧一张图片以框选裁剪区域<br><small>在图上拖动鼠标可重新框选</small></div>
+      </div>
+
+      <div class="actionbar">
+        <div id="status" class="status">等待上传图片…</div>
+        <div class="actions">
+          <button id="btn-crop" class="primary" disabled>批量裁剪选中图片</button>
+          <button id="btn-save-as" class="ghost" disabled>另存为 ZIP（裁剪结果）</button>
+          <button id="btn-save-originals" class="ghost" disabled>另存为 ZIP（当前原图）</button>
+          <button id="btn-overwrite" class="ghost danger" disabled>覆盖原文件（保存裁剪结果）</button>
+        </div>
+      </div>
+      <div id="log" class="log"></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

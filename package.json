@@ -1,0 +1,21 @@
+{
+  "name": "pictool",
+  "version": "1.0.0",
+  "description": "批量图片框选裁剪工具，保留原始图像质量，支持原文件覆盖与另存导出",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "dependencies": {
+    "archiver": "^8.0.0",
+    "express": "^5.3.0",
+    "jpeg-js": "^0.4.4",
+    "multer": "^2.5.0",
+    "sharp": "^0.35.6"
+  }
+}
