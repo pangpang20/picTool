@@ -206,6 +206,6 @@ export function createApp() {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const port = Number(process.env.PORT) || 3801;
+  const port = Number(process.env.PORT) || 23801;
   createApp().listen(port, () => console.log(`[pictool] 服务已启动: http://localhost:${port}`));
 }
