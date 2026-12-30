@@ -99,16 +99,26 @@ function updateButtons() {
 
 function getSpec() {
   const mode = $('mode').value;
-  const rect = {
+  const raw = {
     x: Number($('sel-x').value),
     y: Number($('sel-y').value),
     width: Number($('sel-w').value),
     height: Number($('sel-h').value)
   };
-  if ([rect.x, rect.y, rect.width, rect.height].some((v) => !Number.isFinite(v))) {
+  if ([raw.x, raw.y, raw.width, raw.height].some((v) => !Number.isFinite(v))) {
     throw new Error('请输入有效的裁剪坐标');
   }
-  return { mode, rect };
+  if (mode === 'ratio') {
+    // 输入框为百分比（0~100），发送给后端前转换为 0~1 小数
+    const rect = { x: raw.x / 100, y: raw.y / 100, width: raw.width / 100, height: raw.height / 100 };
+    if (rect.width <= 0 || rect.height <= 0) throw new Error('比例宽高必须大于 0');
+    if (rect.x < 0 || rect.y < 0 || rect.x + rect.width > 1.0001 || rect.y + rect.height > 1.0001) {
+      throw new Error('比例区域必须在 0~100% 范围内');
+    }
+    return { mode, rect };
+  }
+  if (raw.width <= 0 || raw.height <= 0) throw new Error('像素宽高必须大于 0');
+  return { mode, rect: raw };
 }
 
 function drawSelection() {
@@ -123,6 +133,7 @@ function drawSelection() {
   const imgH = state.img.naturalHeight;
   let left, top, width, height;
   if (spec.mode === 'ratio') {
+    // getSpec 已将百分比换算为 0~1 小数，直接乘图片尺寸得到像素
     left = spec.rect.x * imgW;
     top = spec.rect.y * imgH;
     width = spec.rect.width * imgW;

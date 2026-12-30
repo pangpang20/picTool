@@ -4,3 +4,4 @@ __pycache__/
 dbg*.js
 dbg*.jpg
 logs/
+shots/
