@@ -414,7 +414,28 @@ function bindEvents() {
   window.addEventListener('resize', () => { if (state.activeId) selectActive(state.activeId); });
 }
 
+function initTheme() {
+  const saved = localStorage.getItem('pictool-theme') || 'dark';
+  applyTheme(saved);
+}
+
+function applyTheme(theme) {
+  document.documentElement.classList.toggle('light', theme === 'light');
+  const btn = $('btn-theme');
+  if (btn) {
+    btn.textContent = theme === 'light' ? '☀️ 浅色' : '🌙 深色';
+    btn.title = theme === 'light' ? '切换到深色主题' : '切换到浅色主题';
+  }
+  localStorage.setItem('pictool-theme', theme);
+}
+
 (async () => {
+  initTheme();
+  $('btn-theme').addEventListener('click', () => {
+    const next = document.documentElement.classList.contains('light') ? 'dark' : 'light';
+    applyTheme(next);
+    log(`已切换为${next === 'light' ? '浅色' : '深色'}主题`);
+  });
   bindEvents();
   try { await initSession(); } catch (err) { log(`初始化失败：${err.message}`, 'err'); status(err.message); }
 })();
