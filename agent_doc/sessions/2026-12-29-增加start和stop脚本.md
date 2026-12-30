@@ -22,7 +22,7 @@
 - 两个脚本均转为 GBK+CRLF 编码，中文提示在 Windows cmd 下显示正常；`start.bat` 的健康检查改用原生 `curl`，等待用 `ping` 延时，避免 PowerShell 旧版本 `try` 语法与 `timeout` 交互环境问题。
 
 ## Git 提交
-- 待提交。
+- `78db212` 新增 start.bat/stop.bat：一键后台启动、健康检查、安全停止并按 PID 防误杀；已推送到 `origin/main`（`022a9c1..78db212`）。
 
 ## 未解决事项 / 风险
 - `start.bat` 健康检查依赖系统自带的 `curl.exe`（Windows 10 1803+ 自带）；极旧系统上需要改为 PowerShell 探测。
