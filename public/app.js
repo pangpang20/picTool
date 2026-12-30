@@ -114,6 +114,9 @@ function getSpec() {
 function drawSelection() {
   const wrap = $('canvas-wrap');
   const box = $('selection-box');
+  const shade = $('selection-shade');
+  const hole = $('selection-hole');
+  const sizeLabel = $('selection-size');
   if (!state.img || !wrap) return;
   const spec = getSpec();
   const imgW = state.img.naturalWidth;
@@ -135,10 +138,27 @@ function drawSelection() {
   width = Math.max(1, Math.min(imgW - left, width));
   height = Math.max(1, Math.min(imgH - top, height));
   const s = state.displayScale;
-  box.style.left = (left * s) + 'px';
-  box.style.top = (top * s) + 'px';
-  box.style.width = (width * s) + 'px';
-  box.style.height = (height * s) + 'px';
+  const px = left * s;
+  const py = top * s;
+  const pw = width * s;
+  const ph = height * s;
+
+  // 遮罩孔：被框选区域保持原亮度，框外压暗，形成清晰对比
+  shade.classList.remove('hidden');
+  shade.style.width = (imgW * s) + 'px';
+  shade.style.height = (imgH * s) + 'px';
+  hole.style.left = px + 'px';
+  hole.style.top = py + 'px';
+  hole.style.width = pw + 'px';
+  hole.style.height = ph + 'px';
+
+  box.style.left = px + 'px';
+  box.style.top = py + 'px';
+  box.style.width = pw + 'px';
+  box.style.height = ph + 'px';
+  box.classList.toggle('dragging', state.dragging);
+  box.classList.toggle('near-top', py < 28);
+  sizeLabel.textContent = `${Math.round(left)},${Math.round(top)}  ${Math.round(width)}×${Math.round(height)} px`;
   box.classList.remove('hidden');
 }
 
@@ -309,7 +329,7 @@ function bindEvents() {
     state.dragCurrent = canvasCoords(e);
     setFieldsFromDrag(state.dragStart, state.dragCurrent);
   });
-  window.addEventListener('mouseup', () => { state.dragging = false; });
+  window.addEventListener('mouseup', () => { if (state.dragging) { state.dragging = false; drawSelection(); } });
 
   $('drop-zone').addEventListener('dragover', (e) => { e.preventDefault(); $('drop-zone').classList.add('dragover'); });
   $('drop-zone').addEventListener('dragleave', () => $('drop-zone').classList.remove('dragover'));
